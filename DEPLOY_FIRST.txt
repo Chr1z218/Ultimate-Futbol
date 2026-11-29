@@ -1,0 +1,14 @@
+PUBLIC MULTIPLAYER — START HERE
+===============================
+The game and room-code server are served by one web service. No external backend account, API key, or Python installation is needed for players visiting that website.
+
+RENDER (recommended)
+1. Extract this ZIP. Create a GitHub repository and upload the extracted files (not the ZIP itself), with render.yaml, FIFA_27.html and room_server.py at its root. A private repo is fine when you authorize Render; the deployed website can still be public.
+2. Visit https://dashboard.render.com/blueprints and select New Blueprint Instance / New Blueprint. Connect your repository and approve the free web service in render.yaml. Alternatively use New > Web Service: Python runtime, build command `python -m py_compile room_server.py`, start command `python room_server.py`, health check `/healthz`, one instance.
+3. When deployment succeeds, open the HTTPS URL provided by Render. Open Online Friendlies and check that the room server is online. Share the URL with your friend. Create a room and send its six-character code or the Copy invite link. Your friend opens the link, selects Online Friendlies, joins using the prefilled code, selects a team and readies up. The host starts the match.
+
+Do not deploy as a static site (including a simple GitHub Pages or Netlify Drop upload). Static hosting cannot run this room server. If using another web-service host, run `python room_server.py` with its PORT environment variable, or deploy the included Dockerfile. Use one server process/instance; room state is in memory. Keep both clients on the same public HTTPS URL.
+
+Free Render services can sleep/restart and may take time to wake. Restarting/redeploying ends active rooms. Public internet latency and free server capacity can affect game responsiveness. This is a private-room game for trusted friends, not hardened competitive multiplayer. The host controls the simulation. No permanent server accounts or cloud saves: club progress stays in each browser; export/import an existing club when switching from a local HTML file to the website. Publish only assets you have permission to distribute; this is an unofficial game, not EA's official FIFA/FC service.
+
+OFFLINE: Open FIFA_27.html directly. LAN: use the included server launchers as before. The original README contains gameplay notes.

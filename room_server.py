@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Two-player room server for the included game. Python 3 standard library only."""
+import argparse, json, secrets, string, time, threading, socket, os, gzip, math
+from urllib.parse import urlsplit
+from pathlib import Path
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+ROOT=Path(__file__).resolve().parent
+GAME=(ROOT/'FIFA_27.html').read_bytes()
+GAME_GZIP=gzip.compress(GAME,compresslevel=5)
+PUBLIC=bool(os.environ.get('RENDER') or os.environ.get('PUBLIC_HOST'))
+rooms={}; lock=threading.RLock(); alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+# Roster: 3 reserved entries followed by 106 selectable teams.
+def team_id(n):
+    if type(n) is not int or not 3<=n<=108: raise ValueError('Invalid team')
+    return n
+def public(r):
+    return {'started':r['started'],'mode':r.get('mode','clubs'), **{k: {x:r[k][x] for x in ('team','ready','squad','formation') if x in r[k]} if r.get(k) else None for k in ('host','guest')}}
+def squad_data(d):
+    src=d.get('squad'); form=d.get('formation','4-3-3')
+    if not isinstance(src,list) or len(src)!=11 or not isinstance(form,str) or len(form)>16: raise ValueError('An Ultimate squad requires 11 players')
+    out=[];ids=set()
+    for c in src:
+        if not isinstance(c,dict): raise ValueError('Invalid squad card')
+        name=str(c.get('name',''))[:80];pos=c.get('pos');ovr=c.get('ovr');rid=c.get('rosterId',0)
+        if not name or pos not in ('GK','LB','CB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST','CF','LWB','RWB') or type(ovr) is not int or not 1<=ovr<=99 or type(rid) is not int: raise ValueError('Invalid player')
+        if not out and pos!='GK': raise ValueError('Starting goalkeeper required')
+        k=str(c.get('megaId') or rid or name)[:100]
+        if k in ids:raise ValueError('Duplicate player')
+        ids.add(k)
+        o={'name':name,'pos':pos,'ovr':ovr,'rosterId':rid,'club':str(c.get('club',''))[:80],'moves':max(1,min(5,int(c.get('moves',2)))),'weakFoot':max(1,min(5,int(c.get('weakFoot',3)))),'age':max(16,min(50,int(c.get('age',25)))),'special':c.get('special') if c.get('special') in ('Icon','Hero','TOTW') else '', 'megaId':str(c.get('megaId',''))[:100], 'prospect':bool(c.get('prospect'))}
+        stats=c.get('megaStats')
+        if isinstance(stats,list) and len(stats)==6 and all(type(v) is int and 1<=v<=99 for v in stats):o['megaStats']=stats
+        out.append(o)
+    return out,form
+def put_squad(p,d):
+    p['squad'],p['formation']=squad_data(d);p['team']=team_id(d.get('team'));p['ready']=False
+def player(team): return {'token':secrets.token_urlsafe(24),'team':team_id(team),'ready':False,'seen':time.monotonic()}
+def sweep():
+    now=time.monotonic()
+    for code,r in list(rooms.items()):
+        if now-r['host']['seen']>40: del rooms[code];continue
+        if r['guest'] and now-r['guest']['seen']>20:r['guest']=None;r['keys']=[];r['events']=[]
+class Handler(BaseHTTPRequestHandler):
+    protocol_version='HTTP/1.1'
+    def log_message(self,*args): pass
+    def setup(self):
+        super().setup();self.connection.settimeout(20)
+    def send_bytes(self,code,body,typ,encoding=None):
+        self.send_response(code);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.send_header('X-Frame-Options','DENY')
+        if encoding:self.send_header('Content-Encoding',encoding);self.send_header('Vary','Accept-Encoding')
+        self.end_headers()
+        try:self.wfile.write(body)
+        except (BrokenPipeError,ConnectionResetError):pass
+    def reply(self,code,obj): self.send_bytes(code,json.dumps(obj,separators=(',',':'),ensure_ascii=False).encode(),'application/json; charset=utf-8')
+    def do_GET(self):
+        path=self.path.split('?')[0]
+        if path in ('/','/FIFA_27.html','/index.html'):
+            compressed='gzip' in self.headers.get('Accept-Encoding','')
+            self.send_bytes(200,GAME_GZIP if compressed else GAME,'text/html; charset=utf-8','gzip' if compressed else None)
+        elif path=='/healthz':self.reply(200,{'ok':True,'service':'football-rooms','version':1})
+        else:self.reply(404,{'error':'Not found'})
+    def do_POST(self):
+        try:
+            if not self.path.startswith('/api/'):return self.reply(404,{'error':'Not found'})
+            origin=self.headers.get('Origin')
+            if origin and (urlsplit(origin).netloc.lower()!=self.headers.get('Host','').lower()):
+                return self.reply(403,{'error':'Open the game on its own website'})
+            n=int(self.headers.get('Content-Length','0'))
+            if n<1 or n>300000: return self.reply(413,{'error':'Invalid request size'})
+            d=json.loads(self.rfile.read(n));action=self.path.split('?')[0].removeprefix('/api/')
+            if not isinstance(d,dict):raise ValueError('Invalid request')
+            with lock:
+                sweep();code=str(d.get('code','')).upper()
+                if action=='create':
+                    if len(rooms)>=50: raise ValueError('Server room limit reached')
+                    code=''.join(secrets.choice(alphabet) for _ in range(6))
+                    while code in rooms:code=''.join(secrets.choice(alphabet) for _ in range(6))
+                    p=player(d.get('team'));mode='ultimate' if d.get('mode')=='ultimate' else 'clubs'
+                    if mode=='ultimate':put_squad(p,d)
+                    r=rooms[code]={'mode':mode,'host':p,'guest':None,'started':False,'keys':[],'events':[],'state':None,'last_event':0};out={'code':code,'token':p['token'],'role':'host','room':public(r)}
+                else:
+                    r=rooms.get(code)
+                    if not r:raise ValueError('Room not found or host disconnected')
+                    if action=='join':
+                        if r['guest'] or r['started']:raise ValueError('Room is full or match already started')
+                        p=player(d.get('team'))
+                        if r.get('mode')=='ultimate' and d.get('squad'):put_squad(p,d)
+                        r['guest']=p
+                        out={'code':code,'token':p['token'],'role':'guest','room':public(r)}
+                    else:
+                        role=d.get('role');p=r.get(role) if role in ('host','guest') else None
+                        if not p or not secrets.compare_digest(p['token'],str(d.get('token',''))):return self.reply(403,{'error':'Room session expired'})
+                        p['seen']=time.monotonic()
+                        if action=='team':
+                            if r['started']:raise ValueError('Match already started')
+                            p['team']=team_id(d.get('team'));p['ready']=False
+                        elif action=='squad':
+                            if r['started'] or r.get('mode')!='ultimate':raise ValueError('Squad changes unavailable')
+                            put_squad(p,d)
+                        elif action=='ready':
+                            if r.get('mode')=='ultimate' and d.get('ready') and not p.get('squad'):raise ValueError('Select an Ultimate squad')
+                            if r['started']:raise ValueError('Match already started')
+                            p['ready']=bool(d.get('ready'))
+                        elif action=='start':
+                            if role!='host':raise ValueError('Only the host can start')
+                            if not r['guest'] or not r['host']['ready'] or not r['guest']['ready']:raise ValueError('Both players must be ready')
+                            if r.get('mode')=='ultimate':
+                                if not r['host'].get('squad') or not r['guest'].get('squad'):raise ValueError('Both Ultimate squads required')
+                            elif r['host']['team']==r['guest']['team']:raise ValueError('Choose two different teams')
+                            r['started']=True
+                        elif action=='rematch':
+                            if not r['started'] or not (r.get('state') or {}).get('done'):raise ValueError('Match must finish first')
+                            r['started']=False;r['state']=None;r['keys']=[];r['events']=[];r['last_event']=0
+                            r['host']['ready']=False
+                            if r['guest']:r['guest']['ready']=False
+                        elif action=='leave':
+                            if role=='host':del rooms[code]
+                            else:r['guest']=None;r['keys']=[];r['events']=[]
+                            return self.reply(200,{'ok':True})
+                        elif action=='poll':
+                            if role=='host':
+                                if isinstance(d.get('state'),dict) and r['started']:r['state']=d['state']
+                            else:
+                                valid_keys={'KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyZ'}
+                                r['keys']=[k for k in d.get('keys',[]) if isinstance(k,str) and k in valid_keys][:7]
+                                for e in d.get('events',[])[:100]:
+                                    if not isinstance(e,dict) or type(e.get('id')) is not int or e['id']<=r['last_event'] or e.get('a') not in ('pass','shot','switch','through','lob','curl','slide','tackle','skill'):continue
+                                    r['last_event']=e['id'];r['events'].append({'id':e['id'],'a':e['a'],'down':bool(e.get('down')),'power':max(.08,min(1,float(e.get('power',.65))))})
+                                r['events']=r['events'][-100:]
+                        else:raise ValueError('Unknown room action')
+                        out={'room':public(r)}
+                        if action=='poll':
+                            if role=='host':out.update(keys=r['keys'] if r.get('guest') else [],events=r['events']);r['events']=[]
+                            else:out['state']=r['state']
+            self.reply(200,out)
+        except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as e:self.reply(400,{'error':str(e) or 'Invalid request'})
+        except (ConnectionResetError,BrokenPipeError,TimeoutError):pass
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=int(os.environ.get('PORT','8765')));p.add_argument('--bind',default='0.0.0.0');a=p.parse_args()
+    server=ThreadingHTTPServer((a.bind,a.port),Handler)
+    server.daemon_threads=True
+    print(f'FIFA room server: http://localhost:{a.port}',flush=True)
+    try:
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:s.connect(('192.0.2.1',80));print(f'LAN address: http://{s.getsockname()[0]}:{a.port}',flush=True)
+    except OSError:pass
+    print('Keep this window open. Ctrl+C to stop.',flush=True)
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()

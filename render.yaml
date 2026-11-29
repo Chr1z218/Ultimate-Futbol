@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: football-27-friendlies
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile room_server.py
+    startCommand: python room_server.py
+    healthCheckPath: /healthz
+    numInstances: 1
