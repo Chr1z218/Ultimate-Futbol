@@ -1,0 +1,38 @@
+League expansion: 716 selectable teams across 39 categories.
+All 18 Liga MX crest URLs sourced from https://football-logos.cc/mexico/ (club trademarks belong to their owners). High-resolution additional crests are loaded from ESPN, when available; embedded old crests or text badges are retained as fallbacks. Internet required for remote images. Roster league membership follows the supplied dataset, not a verified live league table. Upload BOTH FIFA_27.html and room_server.py to existing GitHub repo.
+
+Bundesliga: 18
+Serie A: 20
+Ligue 1: 18
+Eredivisie: 18
+Liga Portugal: 18
+MLS: 30
+Saudi Pro League: 18
+Süper Lig: 18
+EFL Championship: 24
+EFL League One: 24
+EFL League Two: 24
+LaLiga Hypermotion: 21
+2. Bundesliga: 18
+3. Liga: 20
+Serie B: 20
+Ligue 2: 18
+Belgian Pro League: 18
+Scottish Premiership: 12
+Argentine Primera División: 30
+A-League: 12
+Austrian Bundesliga: 12
+Swiss Super League: 12
+Danish Superliga: 12
+Allsvenskan: 16
+Eliteserien: 16
+Ekstraklasa: 18
+Romanian Liga I: 16
+League of Ireland: 10
+K League 1: 12
+Chinese Super League: 16
+Indian Super League: 11
+Greek clubs: 4
+CONMEBOL Libertadores: 19
+CONMEBOL Sudamericana: 20
+Rest of World: 17

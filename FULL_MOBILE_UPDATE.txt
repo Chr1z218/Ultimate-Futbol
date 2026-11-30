@@ -1,0 +1,8 @@
+FIFA 27 — full website mobile support
+Built on the Final Release. No save-schema or gameplay balance changes.
+- Menu scrolling supports horizontal nested scroll areas and ordinary vertical touch scrolling.
+- Responsive forms, safer viewport insets, larger touch targets and keyboard-aware scrolling.
+- Mobile-specific help for controls and squad editing; reserve cards allow scrolling and tap-to-swap. Pitch cards retain drag support.
+- Overflowing stats tables have contained horizontal scrolling and a swipe hint.
+- Previous creator and match mobile improvements retained.
+Verification: Chromium touch-emulated layouts at 320x568 and 844x390, 390x844 touch interactions, desktop regression. Tested Ultimate store navigation, player swap, reserve scroll, creator tabs and save, Classic XI navigation, touch joystick, pause/resume, desktop keyboard. Physical iOS Safari / Android browsers, software keyboard behavior on physical devices, network and full season play not verified.

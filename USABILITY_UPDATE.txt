@@ -1,0 +1,9 @@
+USABILITY UPDATE
+Based on Manager Career Expansion.
+- Short instructions on Manager Career, Player Career, Ultimate Team, team selection, room entry, negotiation and squad screens.
+- Flat navigation, clearer main actions, mobile tabs wrap, mobile manager header no longer squeezes the club name.
+- Arrow keys navigate focused tabs; the active tab remains visible.
+- Contextual Back to career action on auxiliary screens.
+- Player-only career pause formation editing is disabled as intended.
+Tests: 69 manager, 24 player career, 27 FUT responsive screen checks at 1440x900, 1024x768 and 390x844. Training, match progression, transfer counteroffers, save reloads, one Bronze pack purchase and acknowledgment, keyboard navigation, team selection and pause formation editor passed. Tests use local Chromium and simulated storage, not a live server. External assets and physical controllers not retested.
+Deployment: Replace FIFA_27.html only. room_server.py unchanged.

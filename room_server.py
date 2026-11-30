@@ -2,6 +2,7 @@
 """Two-player room server for the included game. Python 3 standard library only."""
 import argparse, json, secrets, string, time, threading, socket, os, gzip, math
 from urllib.parse import urlsplit
+from urllib.request import urlopen, Request
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
@@ -9,9 +10,9 @@ GAME=(ROOT/'FIFA_27.html').read_bytes()
 GAME_GZIP=gzip.compress(GAME,compresslevel=5)
 PUBLIC=bool(os.environ.get('RENDER') or os.environ.get('PUBLIC_HOST'))
 rooms={}; lock=threading.RLock(); alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-# Roster: 3 reserved entries followed by 106 selectable teams.
+# Roster: 3 reserved entries followed by 716 selectable teams.
 def team_id(n):
-    if type(n) is not int or not 3<=n<=108: raise ValueError('Invalid team')
+    if type(n) is not int or not 3<=n<=718: raise ValueError('Invalid team')
     return n
 def public(r):
     return {'started':r['started'],'mode':r.get('mode','clubs'), **{k: {x:r[k][x] for x in ('team','ready','squad','formation') if x in r[k]} if r.get(k) else None for k in ('host','guest')}}
@@ -40,6 +41,44 @@ def sweep():
     for code,r in list(rooms.items()):
         if now-r['host']['seen']>40: del rooms[code];continue
         if r['guest'] and now-r['guest']['seen']>20:r['guest']=None;r['keys']=[];r['events']=[]
+CREST_FEEDS={'aus.1', 'conmebol.sudamericana', 'ger.3', 'usa.1', 'por.1', 'chn.1', 'conmebol.libertadores', 'bel.1', 'arg.1', 'fra.2', 'swe.1', 'eng.4', 'den.1', 'rou.1', 'ger.1', 'tur.1', 'aut.1', 'ita.1', 'ita.2', 'sco.1', 'ksa.1', 'ned.1', 'pol.1', 'nor.1', 'esp.2', 'fra.1', 'gre.1', 'kor.1', 'eng.1', 'ger.2', 'irl.1', 'eng.2', 'ind.1', 'fifa.world', 'esp.1', 'eng.3', 'sui.1'}
+crest_cache={}
+crest_lock=threading.Lock()
+def league_crests(code):
+    if code not in CREST_FEEDS: raise ValueError('Unknown league')
+    with crest_lock:
+        hit=crest_cache.get(code)
+    if hit and time.monotonic()-hit[0]<86400: return hit[1]
+    url='https://site.web.api.espn.com/apis/site/v2/sports/soccer/'+code+'/teams?limit=150'
+    with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'}),timeout=7) as resp:
+        data=json.loads(resp.read(2500000))
+    teams=data.get('sports',[{}])[0].get('leagues',[{}])[0].get('teams',[])
+    result={'teams':[{k:t['team'].get(k) for k in ('displayName','shortDisplayName','name','location','abbreviation','logos')} for t in teams if isinstance(t,dict) and isinstance(t.get('team'),dict)]}
+    with crest_lock: crest_cache[code]=(time.monotonic(),result)
+    return result
+
+CREST_FEEDS.add('mex.1')
+CATALOG_URLS={
+ 'svg':'https://api.github.com/repos/JoseArroyave/football-logos/git/trees/main?recursive=1',
+ 'teams':'https://raw.githubusercontent.com/palprateek/ea-fc-26-team-picker/main/data/teams.json'}
+catalog_cache={}; catalog_locks={k:threading.Lock() for k in CATALOG_URLS}
+def crest_catalog(kind):
+    if kind not in CATALOG_URLS: raise ValueError('Unknown crest catalog')
+    with catalog_locks[kind]:
+        hit=catalog_cache.get(kind)
+        if hit and time.monotonic()-hit[0]<86400:return hit[1]
+        try:
+            with urlopen(Request(CATALOG_URLS[kind],headers={'User-Agent':'FootballRoomCrestCatalog/1.0','Accept':'application/json'}),timeout=9) as r:
+                data=json.loads(r.read(5000000))
+            if kind=='svg':
+                if not isinstance(data,dict) or not isinstance(data.get('tree'),list) or data.get('truncated'):raise ValueError('Incomplete catalog')
+                data={'tree':[{'type':'blob','path':x['path']} for x in data['tree'] if x.get('type')=='blob' and isinstance(x.get('path'),str) and x['path'].startswith('logos/') and x['path'].lower().endswith('.svg')]}
+            elif not isinstance(data,list):raise ValueError('Invalid catalog')
+            catalog_cache[kind]=(time.monotonic(),data);return data
+        except Exception:
+            if hit:return hit[1]
+            raise
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(self,*args): pass
@@ -57,6 +96,12 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/','/FIFA_27.html','/index.html'):
             compressed='gzip' in self.headers.get('Accept-Encoding','')
             self.send_bytes(200,GAME_GZIP if compressed else GAME,'text/html; charset=utf-8','gzip' if compressed else None)
+        elif path.startswith('/crest-catalog/'):
+            try:self.reply(200,crest_catalog(path.split('/')[-1]))
+            except Exception:self.reply(503,{'error':'Crest catalog unavailable'})
+        elif path.startswith('/crests/'):
+            try:self.reply(200,league_crests(path.split('/')[-1]))
+            except Exception:self.reply(503,{'error':'Crest provider unavailable'})
         elif path=='/healthz':self.reply(200,{'ok':True,'service':'football-rooms','version':1})
         else:self.reply(404,{'error':'Not found'})
     def do_POST(self):
@@ -71,7 +116,19 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(d,dict):raise ValueError('Invalid request')
             with lock:
                 sweep();code=str(d.get('code','')).upper()
-                if action=='create':
+                if action=='matchmake':
+                    team=team_id(d.get('team'))
+                    candidate=next(((k,v) for k,v in rooms.items() if v.get('public_match') and not v['started'] and not v['guest']),None)
+                    if candidate:
+                        code,r=candidate;p=player(team);r['guest']=p
+                        out={'code':code,'token':p['token'],'role':'guest','room':public(r)}
+                    else:
+                        if len(rooms)>=50:raise ValueError('Server room limit reached')
+                        code=''.join(secrets.choice(alphabet) for _ in range(6))
+                        while code in rooms:code=''.join(secrets.choice(alphabet) for _ in range(6))
+                        p=player(team);r=rooms[code]={'mode':'clubs','public_match':True,'host':p,'guest':None,'started':False,'keys':[],'events':[],'state':None,'last_event':0}
+                        out={'code':code,'token':p['token'],'role':'host','room':public(r)}
+                elif action=='create':
                     if len(rooms)>=50: raise ValueError('Server room limit reached')
                     code=''.join(secrets.choice(alphabet) for _ in range(6))
                     while code in rooms:code=''.join(secrets.choice(alphabet) for _ in range(6))
@@ -124,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
                                 valid_keys={'KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyZ'}
                                 r['keys']=[k for k in d.get('keys',[]) if isinstance(k,str) and k in valid_keys][:7]
                                 for e in d.get('events',[])[:100]:
-                                    if not isinstance(e,dict) or type(e.get('id')) is not int or e['id']<=r['last_event'] or e.get('a') not in ('pass','shot','switch','through','lob','curl','slide','tackle','skill'):continue
+                                    if not isinstance(e,dict) or type(e.get('id')) is not int or e['id']<=r['last_event'] or e.get('a') not in ('pass','shot','switch','through','lob','curl','slide','tackle','skill','chip','driven','power'):continue
                                     r['last_event']=e['id'];r['events'].append({'id':e['id'],'a':e['a'],'down':bool(e.get('down')),'power':max(.08,min(1,float(e.get('power',.65))))})
                                 r['events']=r['events'][-100:]
                         else:raise ValueError('Unknown room action')

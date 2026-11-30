@@ -1,0 +1,8 @@
+MATCH BALANCE AND MODE UI UPDATE
+Mode-specific navigation: FUT wallet appears in Ultimate Team only; Controls and Settings use separate headers and return destinations.
+Pre-match presentation revised, larger pause layout, replay toolbar and keyboard controls.
+Base win rewards: Beginner 350, Amateur 400, Semi-Pro 450, Professional 500, World Class 600, Legendary 650, Ultimate 700. Fixed reward setting: 350. Other progression rewards remain.
+Automatic switching estimates interception time and uses a short switch lock; away online switching uses the same prediction.
+Shots travel 6.5% faster, ordinary aiming variation reduced, both keepers use a short rating-based reaction delay and lower shot tracking speed. Occasional AI pass errors depend on pressure, fatigue and passing rating (1.2–8.5% chance per eligible pass); an error removes automated pass steering and may produce a throw-in or goal kick. No human-only scoring boost.
+Tests: isolated mirrored shots 4/16 for each side, previous build 0/16 each. These are scripted chances, not real match scoring rates. Full accelerated match, local multiplayer, replay, mode headers and base reward checks performed. External images, personal saves and live Render hosting not tested.
+Deployment: replace FIFA_27.html only. Room server unchanged.

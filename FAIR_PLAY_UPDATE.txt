@@ -1,0 +1,8 @@
+FAIR PLAY & MATCH BALANCE UPDATE
+Based on the latest Match Balance Update (includes all prior career, roster, interface and server files).
+- Both teams use the same core defensive cover and tackle distance; manual players retain their own movement. Difficulty and player attributes still matter.
+- Shot speed multiplier 1.09 for both sides; goalkeeper tracking, dive timing and reach adjusted symmetrically. AI teammates no longer inherit a human's cursor/corner aim.
+- Occasional AI mispasses use the existing pressure, stamina and passing-rating probability (1.2–8.5% per eligible pass); some near the touchline travel out of bounds. No forced errors every possession.
+- Loose-ball auto-switching considers either last-touch side and preserves intended pass receivers. Existing manual switching remains.
+- Ultimate wallet restricted to Ultimate mode, separate settings and controls, improved broadcast intro/replay, taller pause, lower difficulty-scaled win rewards retained from Match Balance Update.
+Verification: Chromium runtime with in-memory storage and external requests blocked: no page errors in tested flows; Ultimate wallet appears in Ultimate, disappears in Controls, and Back returns to Ultimate. Kick Off, pause, Controls return, replay and intro tested. Mirrored scripted corner shots from 17m: 4/16 each side versus 0/16 each in the recovered build in this particular test; not a representative match scoring rate. Full live multiplayer, personal saves, actual Mac/browser hosting, and full-match scoring statistics not tested. Replace FIFA_27.html on existing deployment, no server changes.

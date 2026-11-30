@@ -1,0 +1,25 @@
+FIFA 27 — Stability & Reliability Update
+
+Based on the Easy To Use Update. Existing career modes, settings, portraits, teams, gameplay and room server remain included.
+
+Changes:
+- Ignore stale multiplayer responses after changing or leaving rooms.
+- Prevent repeated latency text and overlapping poll requests.
+- Throttle idle lobby polling to at least 300 ms between requests; active matches retain their existing 85 ms polling schedule.
+- Serialize room actions and prevent duplicate room creation or matchmaking requests.
+- Clear pending inputs on pause, window focus loss and pointer cancellation. Ignore unpaired guest button-release events and guard missing defenders.
+- Preserve boxless interface, three-minute matches, pack system and saved profiles.
+
+Verified in Chromium with simulated browser storage and external images blocked:
+- 69 Manager Career, 24 Player Career, 27 FUT layout checks at 1440x900, 1024x768 and 390x844.
+- 120 FUT formation boards and 60 Manager Career formation boards with 11 players, no clipped or overlapping cards in the checked layouts.
+- All six coin pack types, correct deductions and result acknowledgements.
+- Career transfers, counteroffers, training, match progression, highlights, player creation/appearance edits and save reload.
+- Complete accelerated 90 Hz Kick Off run: 16,520 simulation ticks, one halftime transition, full time at 90 minutes, no sampled non-finite positions.
+- Input reset and simulated slow/stale polling responses.
+- Two separate Chromium pages via a local HTTP bridge to the actual Python room server: create/join, ready/start, guest pass, synchronized result and rematch.
+- No JavaScript page errors in these checks.
+
+Limits: not exhaustive human playtesting, not a MacBook frame-rate benchmark, not a public internet test. External crest and portrait assets and every possible game mode/edge case were not verified.
+
+Deployment: replace FIFA_27.html in your existing GitHub repository. The room server and render.yaml are unchanged. Back up your browser saves before updating.

@@ -1,0 +1,11 @@
+FIFA 27 — Final Mobile & Creator Release
+
+- Creator uses the same stadium-backed menu overlay as Career Mode. Neutral dark controls and white tab selections remain.
+- Responsive eight-tab layout on phone screens, full-page scrolling, fitted full-body model, larger touch targets, 16px input text.
+- Touch joystick uses circular normalized movement; action buttons retain their pressed action until release, cancel safely, and reset on pause/blur. Mobile match controls fit landscape and portrait. One-two button moved to avoid player HUD.
+- Existing desktop controls, career and Ultimate saves, gameplay balance, rewards, and earlier UI/navigation improvements retained.
+- Touch input for online guests uses the existing remote keyboard/action protocol; live multiplayer was not tested.
+
+Verification: Chromium (temporary browser storage) at 390x844 touch, 844x390 landscape, and 1280x800 desktop. All eight creator tabs, touch swipe scrolling, creating a player with custom stats and a trait, persistence, Ultimate/Controls and Classic XI Back destinations, kickoff input, joystick movement/release, pause/resume, landscape control bounds and desktop keyboard controls passed. No page JavaScript errors observed in those tests. Full seasons, every menu combination, real iOS/Android devices, and live multiplayer are not exhaustively tested.
+
+To update, replace the existing FIFA_27.html at the same hosting URL; keep browser/site data intact. Existing saves are not intentionally migrated or deleted. The full ZIP includes the previous server files for online play.

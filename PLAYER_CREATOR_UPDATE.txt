@@ -1,0 +1,7 @@
+CREATE A PLAYER UPDATE
+
+Five tabs: Information, Outfit, Head, Animations and Physique. Live preview uses the existing procedural match model, with front/back and head close-up. Custom skin tone, hair, beard, boots, sleeves, body proportions, preferred kicking foot, gait and celebration are saved in the career player card. The starting OVR and age remain 65 and 18.
+
+Chromium checks: startup, all five tabs, required name validation, all customization fields, front/back, 1440/1024/390px layout overflow, career save persistence, custom portrait, Player Career starting XI placement and match initialization without page errors. Local simulated storage and external image requests blocked. No full match, physical controller or live server test. Procedural models are not original EA assets.
+
+Hosting: replace FIFA_27.html only. Server unchanged.

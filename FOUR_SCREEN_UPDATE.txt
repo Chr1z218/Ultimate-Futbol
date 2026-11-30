@@ -1,0 +1,5 @@
+Career / Data Hub / Ultimate Team / Pause visual update
+Career navigation moved to flat horizontal tabs; club header, next fixture and season figures use existing career data. Data Hub leader and value are derived from current metric rows. FUT tabs and stat strips are flat, pause uses one formation button.
+Browser checks: 27 FUT and 33 Manager Career tab render checks across 3 widths; season stats after simulated result; formation click; 150 formation board checks; clock, selector, loading and pass plan checks; no page errors detected.
+External crest URLs and live Render multiplayer not retested.
+Deploy: replace FIFA_27.html only.

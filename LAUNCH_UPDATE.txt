@@ -1,0 +1,5 @@
+FIFA 27 Launch & Pack Update
+
+Home: cream startup treatment with flat navigation. Match menus: live pitch with larger pause and selectable formation. All nine FUT tabs and 11 manager career tabs were rendered at three widths. Tested 150 formation boards, three-minute clock, all six shop packs, reward and token packs, pack recovery, insufficient coins and simulated draw failure. Browser tests use simulated localStorage and block external assets. Live hosted multiplayer and physical controllers were not retested. Original server unchanged. Player-card art and three-minute match gameplay remain intact.
+
+For existing Render deployment, replace FIFA_27.html in repository root only. Keep backup of existing game and save data.

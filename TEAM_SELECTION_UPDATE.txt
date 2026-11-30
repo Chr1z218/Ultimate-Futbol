@@ -1,0 +1,1 @@
+Removed the orange outline from team-selection carousels. Keyboard and click navigation are unchanged. Verified both Kick Off sides, Tab switching and arrow-key club selection in Chromium.

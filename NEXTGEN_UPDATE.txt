@@ -1,0 +1,17 @@
+FIFA 27 — Gameplay & Career Expansion
+
+DEPLOYMENT: replace BOTH FIFA_27.html and room_server.py in your existing GitHub repository, then commit. Render should redeploy the existing service. Other deployment files are unchanged. Never upload the ZIP itself. Offline play: open FIFA_27.html in Chrome.
+
+NEW CONTROLS
+H hold/release = chip shot; J hold/release = low driven shot; K hold/release = power shot. C + WASD direction = directional skill move; G = keeper rush. Match experience includes zoom, angle, optional synthesized crowd ambience, VAR overlays and Performance graphics profile. Existing replay controls remain.
+
+NEW MODES
+Classic XI (main menu footer) — Barcelona 2011, Real Madrid 2017, Brazil 2002. Offline historical starting XIs; estimated ratings, existing procedural models and kit colors, no authenticated archival portraits.
+Career Centre (career sidebar) — manager name/style, academy player creation with height/weight/appearance/nationality, three playable drills and one attribute boost per player per matchweek, press responses updating existing mood, basic agent requests and contract extension, news, completed-season archive, club season awards, sponsorship and wage ledger, simplified transfer-window status. Agent requests are recorded; full relocation to another club is not implemented. Original transfer office is retained outside these windows. Manager style is profile metadata, not a new tactical AI.
+Online Friendlies — Find a match creates or joins an available public club lobby; private rooms remain private. Players must choose different clubs before start. Saved friends are device-local saved room contacts (temporary codes), not persistent accounts or cross-device presence. Ultimate rooms remain available.
+
+LIMITS
+Procedural 3D models, not new licensed models or a new graphics engine. Crowd audio is synthesized ambient sound rather than authentic recorded chants. VAR overlays report actual goal-line crossing/offside decisions, not a full video-referee review workflow. Historical XI ratings estimated; no archived player portraits. Existing FIFA 23-inspired UI extended, not an exact/full replica. Performance mode reduces mesh detail and grass particles; no device FPS benchmark. All 716 teams/39 categories and 3-minute clock retained.
+
+TESTS
+Chromium startup and no reported JS exceptions in tested paths; classic 22-player initialization; shot types and ball velocities; goal-line geometry; camera settings; create player and manager save; simulated drill award; career simulation and finances; saved contacts; 150 formation layout checks at three sizes; half-time clock; two browser clients using local server for Ultimate Team matches/rematches; public matchmaking HTTP isolation and remote shot events. No full-match exhaustive testing, real hardware controller testing, or live Render deployment in this update.

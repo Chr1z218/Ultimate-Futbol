@@ -1,0 +1,1 @@
+Flat text navigation with orange active underlines. Real game pitch visible through translucent menu backgrounds; intro, half-time and pause presentation refined. No server changes. Browser tests: intro/half-time at 1440x900, 1024x768, 390x844; home/FUT tab styling and navigation; pause and resume. External logo downloads and public multiplayer not retested.

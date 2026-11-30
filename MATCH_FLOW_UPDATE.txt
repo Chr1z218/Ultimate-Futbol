@@ -1,0 +1,9 @@
+MATCH FLOW UPDATE
+- One full-time match facts panel; old renderers no longer append a duplicate.
+- Scoreboard uses dedicated layout with stable score cells and crest sizes.
+- Goal, restart and match event banners use crisp DOM text.
+- Pass charge: 780 ms (previously 1100 ms); shot charge and maximum pass strength unchanged. Local, remote and co-op use the same pass rate.
+- Off-ball supporting runs use the match clock independently of player input; idle non-penalty restarts auto-pass after 4.5 seconds (excluding practice/training and while actively charging).
+- Three-minute matches and previous gameplay retained.
+Testing: Chromium with simulated storage and blocked external assets. Single results screen in Kick Off and Ultimate Team, idle restart and stationary player AI, scoreboard at 1440/1024/390 widths, goal banner with simulated score change, accelerated full match, local two-browser guest pass and rematch passed. Public multiplayer, physical controller and full human playtesting not verified.
+Deploy: replace FIFA_27.html only. room_server.py is unchanged.

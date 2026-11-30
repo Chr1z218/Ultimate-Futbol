@@ -1,0 +1,9 @@
+FIFA 27 — Smooth Gameplay Update
+Based on Optimized & Verified Edition; no changes to room_server.py or save schema.
+Balanced graphics now automatically lower rendering resolution and mesh detail when measured rendering cost remains high, with gradual recovery when fast. Performance selects the lightest detail tier. CPU software 3D fallback uses a smaller backing surface; all UI stays at display resolution. Cached camera and player animation trigonometry, ring geometry and WebGL attribute locations reduce repeated work. Physics remains at 90 Hz. Rendering is gated on high-refresh displays; idle menu work is throttled; hidden-tab input is cleared and catch-up debt discarded.
+
+Benchmark: headless Chromium, viewport 1280 x 800, DPR 2, software 3D fallback, 12 render calls, paused match, identical 22-player game. Median render call time: previous 14.0 ms, updated Balanced 8.1 ms, updated Performance 5.5 ms. These are rendering-only timings on the test machine, not FPS or MacBook measurements. Cached pose math matched original for sampled player pose. Automatic downshift tested with synthetic slow render samples. Live short match test retained finite player coordinates.
+
+Regression tests: all 150 formation boards; three-minute clock and halftime; 12 home navigation checks; 27 FUT and 33 Career tab checks; six store packs, reward and token packs, recovery, insufficient funds, draw failure; large pause and formation editor; two-browser local Ultimate Team room, halftime, resume, opposite results, rematch. No uncaught JS errors observed in these tests. External images and public Render connection not verified; lower graphics detail can soften rendered players. Full manual matches, actual MacBook FPS and GPU-specific performance not tested.
+
+Update existing website by replacing FIFA_27.html only. Keep a save backup.

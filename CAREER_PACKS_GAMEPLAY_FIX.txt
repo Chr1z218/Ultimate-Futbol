@@ -1,0 +1,8 @@
+Career, packs and gameplay fix
+- Centered saved-career selector, transparent background and symmetric league arrows for Player and Manager Career.
+- Click any revealed player or Continue to Store to acknowledge the already-saved pack results.
+- Position-fit penalties are match-only; stored ratings remain unchanged. Natural or recorded secondary position: no penalty; adjacent role: 10%; other same-group role: 18%; unfamiliar role: 30%; goalkeeper mismatch is more severe. Supports explicit secondary-position metadata and 16 FC26 database-verified player mappings. The installed base roster includes only primary positions; comprehensive alternate-position coverage is unavailable.
+- AI supporting runs advance the backline, midfield and wide players when their team attacks, while respecting Stay Back, conservative schemes and the offside line for forwards.
+- Default Broadcast camera is wider and side-on; name labels rendered separately at higher resolution.
+Tests: saved career six layout checks plus navigation and resume, six pack purchases and player-click return, natural/secondary/wrong-position attribute comparison, goalkeeper mismatch, defender forward movement, name layer visibility and broadcast framing, complete accelerated match including half-time, input reset and mocked delayed multiplayer polling. No JavaScript runtime errors in these tests. Live multiplayer, external logos and full alternate-position database not verified.
+Deployment: replace FIFA_27.html in the existing GitHub repository. Server unchanged.

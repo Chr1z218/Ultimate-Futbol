@@ -1,0 +1,10 @@
+FIFA 27 – Optimized & Rechecked
+
+Based on the exact Launch & Pack Update ZIP. All visual styles and server code retained.
+Optimizations: lazy sorted roster index and normalized search cache; cached pack eligibility pools with uniform random selection of unused cards; six concurrent external portrait probes (stale detached jobs skipped); detached portrait observers cleaned up; reduced duplicate HUD DOM text changes; cached camera trigonometry; bounded menu history (40 previous screens).
+
+Browser test results (Chromium; simulated localStorage, external assets blocked): 12 home nav, 27 FUT tab, 33 Career tab, 150 formation board checks, six store pack types, two token pack types, reward packs, pending pack recovery, insufficient balance and failed-draw protection, three-minute clock thresholds, half-time and full-time, selector navigation and crest centering, enlarged pause menu and formation entry, three historical starting XIs, chip/driven/power trajectories, goal-line crossing, player creation, manager customization, training, career simulation, 5-a-side, penalties, Be a Pro, local co-op, 30s simulated match, custom group/knockout tournament, contracts, Liga MX playoffs and simulated controller input. No uncaught JS errors in these runs. Two-client local server test: Ultimate Team squads, halftime, resume, opposing match results, rematches. Public matchmaking excluded private rooms and relayed advanced shot events.
+
+Market benchmark: 16 query strings, identical ordered roster IDs to old algorithm; previous 306.9 ms total vs 58.9 ms cold and 30.1 ms warm (filter and sort only, not full UI time; one headless Chromium run). Six concurrent portrait probes observed. 19,789 roster records; 716 teams excluding historical/fictional extras counted separately as in game's club data; 39 category labels.
+
+Limitations: no physical controller, live hosted test, full manual match, exhaustive visual coverage, or verification of all remote images. No Mac FPS guarantee. Existing FIFA-inspired interface is recreated, not original EA assets. Server unchanged; upload only FIFA_27.html to the existing repository to update. Keep a backup of saves.

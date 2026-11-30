@@ -1,0 +1,6 @@
+MATCHDAY UPDATE
+Replace FIFA_27.html in your existing Render-backed GitHub repository. If you have not yet installed the all-leagues update, also replace room_server.py. Keep your existing render.yaml and Dockerfile.
+
+Default match time: 180 seconds total, 90 seconds per half, excluding pauses/introductions/stoppages. Kick Off allows other lengths. Ground passes +8% launch velocity, through passes +5% in the planned pass path.
+Career tactics and shared formation cards: separated six stat columns and flag/crest row, taller pitch. Revised prematch intro, selector transitions, half-time and match facts.
+Tested in Chromium with simulated storage and a two-client local server bridge; not tested over the public internet. Existing remote crest and photo limitations remain.

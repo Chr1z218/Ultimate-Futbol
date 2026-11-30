@@ -1,0 +1,7 @@
+FC27 UI AND NAVIGATION REFRESH
+
+- Mode-aware Back handler replaces old Ultimate redirect; explicit Classic XI back returns to game home.
+- Scoreboard and notifications updated; kickoff duplicate prompt removed.
+- Ultimate win coins (difficulty scaling): 700, 850, 1000, 1200, 1400, 1600, 1800. Flat reward 700.
+- Reference-inspired green creator with head sections, presets, individual face and kit fields, 3-angle preview, existing attributes and PlayStyles. Existing low-poly player renderer remains; face and kit geometry is changed in the renderer. Commentary and shirt name fields are saved metadata, not voice or jersey lettering.
+- Regression: Classic XI with Ultimate save; Kick Off, Online Friendlies, roster, skill games, profiles, settings/controls, Ultimate and pause navigation; create/edit custom pro; scoreboard, goal notice and simulated wins on seven difficulties. Browser test used a local-storage shim and blocked external resources; live multiplayer and every nested route not exhaustively tested.
