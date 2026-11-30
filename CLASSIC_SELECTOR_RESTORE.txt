@@ -1,0 +1,1 @@
+Restores the pre-Match-Polish single-column scrolling selection menu and short-list arrow selectors, with subtly black-tinted surfaces. Retains match duration, tackle balance and all other code from Match Polish. Retains the selector observer connectivity fix.

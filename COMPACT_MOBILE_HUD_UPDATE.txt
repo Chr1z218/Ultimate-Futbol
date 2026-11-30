@@ -1,0 +1,7 @@
+Compact mobile match HUD
+- Smaller scoreboard with team abbreviations, score, timer and a 44px pause button.
+- Translucent action buttons and joystick with safe-area spacing; all four original actions and one-two remain available.
+- Compact player name and stamina strip, power bar only during a charge. No mobile HUD portrait requests or opponent portrait work.
+- Shot target is a tap-to-open Aim panel; closes after choosing a corner or leaving an eligible state.
+- Smaller match notices, career metrics repositioned, reduced-size minimap and nearby nameplates. Desktop HUD unchanged.
+- Preserves 2GB low-memory mode, original physics, game modes and saves.

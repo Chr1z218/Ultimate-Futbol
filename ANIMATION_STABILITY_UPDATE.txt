@@ -1,0 +1,23 @@
+FOOTBALL 27 — ANIMATION & STABILITY UPDATE
+Base: Career Legacy Update. All existing save keys, game modes, selector styling, settings and server files retained. No live deployment performed.
+
+Animation changes:
+- Synchronized wind-up timer with kick release; differentiated pass, shot, volley and header poses.
+- Added kick-specific body lean and follow-through, first-touch and keeper collection poses, idle stance, and throw-in wind-up/release.
+- Jersey numbers follow the same rendered torso transform. No new meshes or textures; no additional animation timers. Replay/online action metadata is small. Low-memory replay history remains capped at 160 frames.
+- Lightweight entrance animation for match notices and overlays; CSS respects reduced-motion preference.
+
+Bug fixes:
+- Reset stale motion, dive, reach, first-touch and aerial states on kickoff/dead-ball restarts, retaining cards and send-offs.
+- Prevent crash when a restart has no eligible pass receiver.
+- Do not credit illegal offside aerial shots to player statistics.
+- Clear cancelled wind-up pose on pending kick cancellation during the simulation step.
+- Retain preferred foot/action timing/referee signal in replay snapshots; interpolate facing direction as a unit vector and clamp replay frame indexes.
+- Empty concept comparison no longer resolves null to roster ID zero; empty career profile shows a fallback.
+
+Verification:
+- All 42 script blocks passed node --check.
+- Targeted Node tests using extracted game functions and stubbed surrounding context passed for kick timing, left foot, render-only pose variation, cancellation, replay direction and cursor bounds, offside shot statistics, headers/volleys, receiving, keeper collection, empty receiver, throw-in release and low-memory history cap.
+- Chromium refused both the local HTML and localhost test URL (ERR_BLOCKED_BY_ADMINISTRATOR). No actual match rendering, FPS, physical 2 GB device, live multiplayer or full career regression verification in this update. This is a targeted stability patch, not a guarantee every bug is fixed.
+
+Deploy: replace FIFA_27.html in the same repository and redeploy the existing Render service. Back up saves first; keep the same origin. No server changes required compared with the immediately preceding Career Legacy release.

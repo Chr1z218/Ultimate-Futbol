@@ -1,0 +1,597 @@
+# Football 27 — FIFA 23 × EA Sports FC 27 Complete Game Overhaul
+
+## 1. Main objective
+
+Overhaul my existing browser football game by combining the best gameplay, career progression, game modes, management systems and presentation elements of FIFA 23 and EA Sports FC 27.
+
+Use FIFA 23 as the foundation for the classic football experience, satisfying progression and accessible Career Mode. Use FC 27 as inspiration for advanced gameplay, intelligent AI, realistic transfers, player development, customization and modern presentation.
+
+The game should feel like a complete football simulator rather than a simple browser football minigame.
+
+Improve the existing game without deleting working features, existing saves, rosters or player progress.
+
+Every feature must actually function. Do not add placeholder buttons, fake statistics, decorative systems or unfinished menus.
+
+## 2. Complete gameplay overhaul
+
+Make matches feel responsive, realistic and rewarding.
+
+Implement:
+
+- Realistic player acceleration, deceleration and momentum.
+- Accurate physical player and ball hitboxes.
+- Responsive dribbling and directional movement.
+- Realistic first touches based on player attributes.
+- Ground passes, through balls, crosses and lob passes.
+- Chargeable shooting and passing.
+- Finesse shots, power shots, volleys, chips and headers.
+- Standing tackles, slide tackles, interceptions and jockeying.
+- Proper player shielding and physical battles.
+- Ball spin, bouncing, deflections and rebounds.
+- Independent goalkeeper positioning and decision-making.
+- Skill moves with realistic success rates.
+- Realistic stamina consumption.
+- Injuries, yellow cards, red cards and suspensions.
+- Offside, advantage, handball settings and proper restarts.
+- Corners, penalties, goal kicks, throw-ins and free kicks.
+- Extra time, stoppage time and penalty shootouts.
+- Manual and automatic substitutions.
+- Editable formations, tactics and player instructions during matches.
+
+Every action must depend on the player's attributes, positioning, body orientation, fatigue and current situation.
+
+Do not make every shot accurate or every pass successful. Players with better technical attributes should generally perform better under pressure.
+
+Players must look and move like footballers, not stiff blocks sliding across the pitch.
+
+## 3. Intelligent football AI
+
+Completely overhaul teammate and opponent AI.
+
+All 22 footballers must think and move independently, even when the user is standing still or not pressing any controls.
+
+AI players must understand:
+
+- Their assigned position.
+- Available passing lanes.
+- Defensive responsibilities.
+- Open space.
+- Offside positioning.
+- Attacking runs.
+- Supporting teammates.
+- Counterattacking opportunities.
+- Marking dangerous opponents.
+- When to press or retreat.
+- When to pass, dribble, shoot or clear the ball.
+- When to conserve stamina.
+
+AI strikers should make curved runs behind defenders, midfielders should create passing options, wingers should overlap or cut inside, and defenders should maintain organized defensive lines.
+
+Different clubs must have recognizable tactical identities.
+
+Examples:
+
+- Possession-based clubs patiently build attacks.
+- Counterattacking clubs defend deeper and attack quickly.
+- High-pressing clubs aggressively pressure opponents.
+- Defensive clubs protect central spaces.
+- Direct teams use long passes and physical strikers.
+
+Opponents must change tactics depending on the score, match time, fatigue, available substitutions and importance of the fixture.
+
+If an opponent is losing late in a match, it should naturally become more aggressive. If it is winning, it may prioritize possession and defensive organization.
+
+Never allow the AI to freeze after receiving possession.
+
+## 4. Match difficulty
+
+Implement seven difficulty levels:
+
+**Beginner:** Slow reactions, generous defending assistance and predictable opposition.
+
+**Amateur:** Basic passing, shooting and defending intelligence.
+
+**Semi-Pro:** Improved positioning, interceptions and counterattacks.
+
+**Professional:** Balanced tactical intelligence, realistic mistakes and organized attacks.
+
+**World Class:** Intelligent pressing, dangerous attacking movements and strong defensive positioning.
+
+**Legendary:** Advanced tactical adaptation, excellent decision-making and fewer mistakes.
+
+**Ultimate:** The strongest possible tactical intelligence without unfair attribute boosts or impossible reactions.
+
+Difficulty must primarily change decision-making, reaction speed, tactical coordination, positioning, error frequency and risk assessment.
+
+Do not artificially increase every opponent's speed or attributes just because the difficulty is higher.
+
+Add customizable gameplay sliders for:
+
+- Sprint speed and acceleration.
+- Shot error and speed.
+- Pass error and speed.
+- First-touch error.
+- Goalkeeper ability.
+- Injury frequency and severity.
+- Defensive line height.
+- Defensive compactness.
+- Marking.
+- Run frequency.
+- Pressing aggression.
+- Tackle frequency.
+- AI dribbling.
+- AI shooting frequency.
+- AI buildup speed.
+
+Allow separate teammate and opponent AI settings.
+
+Provide Authentic, Competitive and Custom gameplay presets.
+
+## 5. Independent Career Mode difficulty
+
+Separate match difficulty from career management difficulty.
+
+Add four career difficulty settings:
+
+- Casual.
+- Balanced.
+- Realistic.
+- Hardcore.
+
+Career difficulty must affect transfers, finances, contract demands, development speed, manager approval, injuries, starting lineup competition and board expectations.
+
+On Hardcore difficulty, users must earn their success over multiple seasons. Poor decisions must have consequences.
+
+Do not guarantee victories, transfers, high potential or career success.
+
+## 6. Player Career Mode
+
+Create a complete footballer career experience.
+
+When starting a career, allow the user to choose between:
+
+- Creating a new footballer.
+- Selecting an existing footballer from a club's roster.
+
+### Character creation
+
+Create a detailed, modern character creator with a live 3D preview.
+
+Allow customization of name, nationality, age, height, weight, preferred foot, position, secondary positions, body type, skin tone, facial features, hairstyle, facial hair, boots, jersey number, accessories, running style, celebrations, attributes, traits and playing archetype.
+
+Physical characteristics must affect gameplay. A tall, heavy striker should have different strengths and weaknesses from a short, agile winger.
+
+In realistic careers, restrict starting attributes according to age, background and starting ability. Allow unrestricted customization in a separate sandbox setting.
+
+### Career starting backgrounds
+
+Include:
+
+- Youth academy prospect.
+- Lower-division footballer.
+- Promising young talent.
+- Established professional.
+- Existing superstar.
+- Custom background.
+
+A young academy footballer should generally begin around 55–65 OVR, depending on their selected starting background.
+
+Do not immediately make created footballers permanent starters.
+
+### Manager approval
+
+Create a dynamic manager trust system from 0 to 100.
+
+Manager trust should depend on match ratings, tactical discipline, training, consistency, completed objectives and competition from other players.
+
+Squad statuses should include:
+
+- Academy player.
+- Reserve.
+- Substitute.
+- Rotation player.
+- Starting XI.
+- Key player.
+- Captain.
+
+The manager should choose the starting lineup based on fitness, form, ability, tactics and trust, rather than always selecting the user.
+
+Allow the user to be substituted, benched, loaned or transfer-listed.
+
+### Match objectives
+
+Generate realistic objectives based on the footballer's position, opponent and match situation.
+
+Strikers should receive scoring, shooting and attacking objectives.
+
+Midfielders should receive passing, chance creation and possession objectives.
+
+Defenders should receive marking, tackling and interception objectives.
+
+Goalkeepers should receive saving, distribution and positioning objectives.
+
+Do not give impossible objectives or expect a center-back to score multiple goals every match.
+
+### Player development
+
+Combine skill points, experience, training, natural development and dynamic potential.
+
+Players should develop gradually through actual performances.
+
+Include early developers, late bloomers, consistent players, injury-prone players and players with shorter career peaks.
+
+Do not allow a footballer to reach 99 OVR after a few matches.
+
+Maintain a separate base overall and temporary effective overall influenced by form, morale, fitness and injuries.
+
+### Personality and archetypes
+
+Introduce three personality paths inspired by FIFA 23:
+
+- Maverick: Individual brilliance, ambition and goalscoring.
+- Virtuoso: Technical skill, creativity and personal improvement.
+- Heartbeat: Teamwork, leadership and collective success.
+
+Add specialized playing archetypes such as poacher, target man, playmaker, inverted winger, box-to-box midfielder, ball-winning midfielder, attacking fullback and sweeper keeper.
+
+Progression should reflect how the user actually plays.
+
+### Transfers and contracts
+
+Clubs should become interested in the user based on performances, age, potential, reputation, position and market value.
+
+Implement transfer offers, loan offers, wage negotiations, contract expiration, signing bonuses, release clauses, playing-time promises and agent recommendations.
+
+Elite clubs must not automatically sign low-rated footballers.
+
+Moving to a bigger club should create stronger competition for playing time.
+
+### Footballer lifestyle
+
+Add meaningful off-pitch activities:
+
+- Personal trainers.
+- Recovery facilities.
+- Media interviews.
+- Sponsorships.
+- Charity events.
+- Fan interactions.
+- Agent meetings.
+- Equipment purchases.
+- Lifestyle customization.
+
+These activities should affect reputation, finances, personality or development without becoming excessively powerful.
+
+### Rivalries and awards
+
+Generate personal rivalries with footballers in similar positions.
+
+Compare goals, assists, match ratings, clean sheets and other relevant statistics.
+
+Include Player of the Month, Golden Boot, league awards, Team of the Season, international awards and an annual best-player award.
+
+Awards must be earned through real statistics and performances.
+
+### International career and retirement
+
+Allow national team call-ups, international friendlies and international tournaments.
+
+Selection must depend on nationality, ability, form and positional competition.
+
+As players age, physical attributes should gradually decline according to their growth profile.
+
+Allow retirement and optionally continuing the save as a manager.
+
+## 7. Manager Career Mode
+
+Create a deep, multi-season club management experience.
+
+Allow users to:
+
+- Manage an existing club.
+- Create a custom club.
+- Choose or create a manager.
+- Start unemployed and apply for jobs.
+- Change clubs during their career.
+- Manage national teams.
+
+### Board expectations
+
+Generate objectives based on club reputation, available resources and previous performances.
+
+Include league position, cup progress, financial stability, youth development, player recruitment and continental qualification.
+
+Failing multiple important objectives should reduce manager confidence and potentially result in dismissal.
+
+Do not sack managers over a single reasonable defeat.
+
+### Realistic transfer market
+
+Create a functioning football economy with AI clubs that actively buy, sell, loan and release players.
+
+Transfer values should depend on age, ability, potential, form, contract length, league reputation, position and demand.
+
+Include:
+
+- Player scouting.
+- Estimated transfer values.
+- Competing bids.
+- Negotiation tension.
+- Transfer installments.
+- Loan-to-buy agreements.
+- Sell-on clauses.
+- Release clauses.
+- Contract negotiations.
+- Player willingness to join.
+- Squad-role requirements.
+- Free agents.
+- Deadline-day activity.
+- Post-transfer financial and squad analysis.
+
+Clubs should identify weaknesses in their squads and recruit accordingly.
+
+A small club should not easily sign world-class footballers unless the financial and sporting circumstances make sense.
+
+### Club finances
+
+Track transfer budgets, wages, sponsorship income, prize money, ticket revenue, stadium expenses and financial obligations.
+
+Successful seasons should improve the club's financial position, but money must not become unlimited.
+
+Overspending should have realistic consequences.
+
+### Squad management
+
+Introduce morale, match fitness, stamina, injuries, squad roles, player complaints, form, suspensions and dynamic potential.
+
+An exhausted superstar may perform worse than a fully fit substitute.
+
+Players promised important roles should become dissatisfied if they are repeatedly benched.
+
+Training, recovery and squad rotation should matter.
+
+### Youth academy
+
+Allow managers to hire scouts and send them to different countries to discover young players.
+
+Reports should contain estimated ability and potential ranges rather than perfectly accurate information.
+
+Implement youth tournaments, academy training, promotions, loans and player releases.
+
+Most youth players should not become superstars. High-potential prospects should be uncommon and valuable.
+
+### Football world simulation
+
+Simulate other clubs, domestic leagues, continental competitions and international football independently.
+
+Include realistic standings, promotion, relegation, transfers, manager changes, player retirement and newly generated footballers.
+
+Store historical statistics for previous seasons.
+
+The football world must continue developing even when the user only plays matches involving their own club.
+
+### Manager challenges
+
+Add customizable football scenarios such as:
+
+- Save a club from relegation.
+- Win a trophy using only academy players.
+- Rebuild a fallen giant.
+- Win promotion with a small budget.
+- Recover from a points deduction.
+- Replace an aging squad.
+- Overcome an injury crisis.
+- Win a continental trophy with an underdog.
+
+Allow users to create and share their own challenges when online services are available.
+
+## 8. Career calendar and presentation
+
+Create an attractive interactive calendar displaying training, fixtures, transfer windows, recovery days, international breaks and important events.
+
+The Career Mode dashboard should include:
+
+- Upcoming match.
+- League standings.
+- Current objectives.
+- Recent results.
+- Player fitness.
+- Messages and notifications.
+- News stories.
+- Transfer rumors.
+- Career statistics.
+
+Allow full matches, quick simulation, interactive simulation and playable highlights.
+
+Simulated results must reflect team strength, tactics, fitness and player form instead of being completely random.
+
+Add lightweight cinematics for signing contracts, joining clubs, winning awards, lifting trophies, making debuts and reaching career milestones.
+
+## 9. Ultimate Team
+
+Create a separate squad-building mode combining traditional FIFA Ultimate Team with modern event progression.
+
+Give new users a modest starter squad and let them gradually improve it.
+
+Include:
+
+- Player cards with accurate portraits where licensed images are available.
+- Overall ratings and detailed attributes.
+- Squad chemistry.
+- Player positions.
+- Formation selection.
+- Drag-and-drop squad editing.
+- Substitutes and reserves.
+- Player upgrades.
+- Evolutions.
+- Squad-building challenges.
+- Pack-opening animations.
+- A simulated transfer market.
+- Daily and weekly objectives.
+- Seasonal progression.
+- Squad Battles.
+- Divisions.
+- Competitive events.
+- Trophy and collection galleries.
+
+Make coins valuable and progression rewarding. Do not give excessively large rewards for individual matches.
+
+Rare players should be genuinely difficult to obtain. Show pack probabilities and use earnable in-game currencies rather than requiring real-money purchases.
+
+Maintain a balanced economy that does not become meaningless after several matches.
+
+## 10. Draft Mode
+
+Allow users to build temporary squads by selecting a formation and choosing from randomized groups of footballers.
+
+Each draft selection should contain different players, with elite footballers appearing less frequently.
+
+Account for chemistry, positioning, squad balance and tactical compatibility.
+
+Create a four-round tournament with increasing difficulty and rewards based on performance.
+
+Temporary drafted footballers must not automatically transfer into the user's permanent Ultimate Team squad.
+
+Provide offline and online draft options where supported.
+
+## 11. Additional game modes
+
+Implement or improve:
+
+**Kick Off:** Quickly select teams, stadiums, kits, weather and match rules.
+
+**Seasons:** Compete through multiple divisions with promotion, relegation and trophies.
+
+**Tournaments:** Create league, knockout and group-stage competitions.
+
+**Online Friendlies:** Create private rooms and invite friends using room codes.
+
+**Clubs:** Customize a footballer and develop their abilities through multiplayer matches.
+
+**Street Football:** Small-sided matches, shorter fixtures and greater emphasis on technical skills.
+
+**Training Arena:** Practice shooting, passing, dribbling, defending, penalties and free kicks.
+
+**Classic XI:** Use historical teams and legendary squads in a dedicated mode.
+
+All modes must have independent menus, progression and relevant currencies.
+
+## 12. User interface and presentation
+
+Combine FIFA 23's accessible navigation with FC 27's modern presentation while maintaining the game's own consistent visual identity.
+
+Use a clean dark-gray interface, white text, high-quality typography, realistic player portraits, organized cards and smooth transitions.
+
+Create dedicated tabs for Home, Career, Ultimate Team, Draft, Kick Off, Seasons, Tournaments, Online, Training and Settings.
+
+Only show Ultimate Team coins and gems inside relevant Ultimate Team screens.
+
+Fix navigation so pressing Back always returns to the correct previous screen.
+
+Preserve scroll position when opening players, scouting reports and squad information.
+
+Make the character creator fully scrollable.
+
+Display football statistics in logical descending order.
+
+Improve match scoreboards, goal notifications, substitutions, cards, replays, pause menus and post-match statistics.
+
+Prevent duplicated goal notifications and duplicate post-match screens.
+
+Use realistic reference screenshots from FIFA 23 and FC 27 for design guidance, while creating original interface assets and respecting image licensing.
+
+## 13. Graphics and animations
+
+Make players anatomically proportionate and visually detailed while remaining suitable for browser performance.
+
+Include visible jersey numbers, proper team colors, realistic body shapes, distinct hairstyles, boots and goalkeeper kits.
+
+Implement animations for walking, running, sprinting, turning, passing, shooting, tackling, jumping, diving, celebrating and recovering from collisions.
+
+Improve stadiums, pitch markings, goal dimensions, nets, shadows, lighting and broadcast camera movement.
+
+Use lightweight animations instead of expensive cinematic video files whenever possible.
+
+## 14. Mobile support
+
+Make every screen usable on phones, tablets, computers and Chromebooks.
+
+Create responsive menus, correctly sized buttons and scrollable panels.
+
+During matches, use a compact scoreboard, virtual joystick, contextual action buttons and a collapsible radar.
+
+Prevent mobile controls from covering important gameplay information.
+
+Support landscape mode for matches and portrait mode for management menus where practical.
+
+Provide customizable button positioning, size and opacity.
+
+Preserve existing keyboard and mouse controls.
+
+## 15. Performance optimization
+
+The game must prioritize smooth gameplay on low-end devices.
+
+Provide four graphics presets:
+
+- Ultra Low.
+- Low Memory.
+- Balanced.
+- High.
+
+Target playable performance on devices with 2 GB RAM using the lowest settings, subject to available browser memory and hardware capability.
+
+Use simplified models, compressed textures, instanced rendering, asset caching, object pooling, lazy loading and limited crowd detail.
+
+Separate physics, AI, animations and rendering so that lowering graphics quality does not break gameplay.
+
+Do not run every AI decision every rendered frame. Distribute complex tactical decisions across update intervals while keeping movement and ball interactions responsive.
+
+Avoid memory leaks, unnecessary background processes, repeated asset loading and excessive DOM updates.
+
+Provide adaptive resolution and frame-rate limits.
+
+## 16. Save system
+
+Preserve existing saves and introduce versioned save data.
+
+Include autosaving, manual saving, multiple career slots and save recovery.
+
+The Career Mode landing page should display Continue Career and Start New Career.
+
+Store all important statistics, contracts, transfers, finances, injuries, settings and progression.
+
+Use efficient local storage such as IndexedDB, with optional cloud synchronization when a functioning backend is available.
+
+Do not reset progression when updating the game.
+
+## 17. Testing and final requirements
+
+Before completing the update, audit the existing code and identify conflicting or unfinished systems.
+
+Test:
+
+- Every game mode and navigation button.
+- Career progression across multiple seasons.
+- Player development and retirement.
+- Transfers and contract expiration.
+- Promotion and relegation.
+- Starting lineup selection.
+- Match difficulty and AI independence.
+- Passing, shooting and player switching.
+- Fouls, injuries and substitutions.
+- Ultimate Team purchases and rewards.
+- Draft randomization.
+- Multiplayer synchronization where implemented.
+- Mobile layouts and scrolling.
+- Save loading and migration.
+- Memory usage and performance.
+- Duplicate match events and notifications.
+
+Use automated tests where possible and perform actual gameplay tests.
+
+Do not claim features are finished unless they have been implemented and verified.
+
+Prioritize stable gameplay and intelligent football AI before adding expensive graphics or secondary features.
+
+The final result should combine FIFA 23's satisfying classic career progression with FC 27's intelligent football systems, deeper customization and modern presentation, while remaining a functional and optimized browser football game.

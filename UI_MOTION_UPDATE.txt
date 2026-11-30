@@ -1,0 +1,8 @@
+UI Motion update
+- Menu heading and selected-tab transitions; compact fade and slide effects, no layout changes.
+- Selector value and choice sheet entry animation.
+- Pack cards reveal in bounded batches, avoiding existing active animations.
+- Settings > Interface animations: Auto / Full / Light / Off, persisted separately from career saves.
+- Low Memory and Ultra Low cap motion at Light; system reduced motion overrides all modes.
+- No changes to match simulation, rosters, save data, server or prior animation code.
+Validation: all 43 script blocks syntax-checked. Isolated motion policy, repaint suppression and reopening tests passed. Browser navigation was blocked by the test environment; actual rendered transitions and performance not verified.

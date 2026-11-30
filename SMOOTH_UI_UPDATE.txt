@@ -1,0 +1,1 @@
+Refined UI motion: gentler opacity and position changes, shorter stagger, one animation per target, cancellation on mode/screen change, no layout measurements, no stacked pack/overlay entrance animation. Existing gameplay and save data unchanged.

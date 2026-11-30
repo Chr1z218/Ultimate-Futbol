@@ -1,0 +1,16 @@
+FOOTBALL 27 — CAREER LEGACY & CLUB PROGRESSION UPDATE
+Base: Classic Selectors Update. Existing server files, compact mobile HUD, black-tinted selection menus, graphics presets and 2 GB optimizations retained.
+
+New defaults on installations with no saved preference: World Class, Realistic career difficulty, Strict manager negotiations, normal injury sliders, Balanced (shown as Semi-assisted) pass assistance, 12-minute total regulation duration (6-minute halves). Existing saved duration and settings remain intact; use Settings to change them. Board pressure is controlled by career realism; no independent strictness toggle was added.
+
+Career: generated coaching styles influence tactical choice and trust changes; previous coaching relationships can improve transfer preference within existing eligible clubs. Club appearances, goals, assists, loyalty milestones, season tables, top scorers, simulated reputation, supporter satisfaction and media reports are recorded from this update forward. Incomplete league seasons are labeled as table leaders rather than champions. Hall of Fame requires 100 appearances and 3 recorded honours. Poor form can trigger one wage reduction per season and transfer request. Facility and staff upgrades have development/recovery effects; commercial agreements earn budget contributions over six fixtures. Existing manager, club kit, badge, stadium, youth scout, player career and archive systems retained.
+
+Player profiles: deterministic generated personality attributes and play styles. Small technical/physical bonuses apply offline without altering permanent card OVR. Not verified real-world personality ratings. Some personality attributes are informational only. Career injury susceptibility changes injury probability.
+
+Ultimate Team: mastery titles from completed official FUT matches, three-duplicate exchange for one Gold card, optional tenth eligible pack protection, concept player comparisons, club collection counts, modest simulated market price changes and three weekly themed events with eligibility checks. Existing squad presets, Champions, SBCs, evolutions, gallery remain. No paid currency added.
+
+Review: optional display of existing on-field penalty/red-card decisions; no second referee decision or reversal engine. Existing offside review retained.
+
+Still incomplete: full kit sponsor/collar/font creator; advanced badge drawing; stadium capacity/construction; full assistant/scout/physio hiring system; player trial loans; multi-player concept XI; dynamic cards beyond existing evolutions; historical all-time real-world records; loan-based career setbacks; full independent transfer/board strictness sliders; true independent VAR reversal logic. Full browser gameplay, real-device RAM and save migration not verified on this build. The test browser blocked file navigation; 41 script syntax checks and focused mocked JS logic tests passed. Do not treat those tests as end-to-end gameplay verification.
+
+Deploy: replace FIFA_27.html on your existing repo, keep room_server.py unchanged if already using the previous Gameplay 2.0 server, otherwise deploy the included full archive. Keep same URL for access to browser saves. No live deployment was performed.

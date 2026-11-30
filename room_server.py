@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Two-player room server for the included game. Python 3 standard library only."""
-import argparse, json, secrets, string, time, threading, socket, os, gzip, math
+import argparse, json, secrets, string, time, threading, socket, os, gzip, math, sqlite3, hashlib, re
 from urllib.parse import urlsplit
 from urllib.request import urlopen, Request
 from pathlib import Path
@@ -79,6 +79,47 @@ def crest_catalog(kind):
             if hit:return hit[1]
             raise
 
+# Manual profile backups: high-entropy bearer recovery key, hashed at rest.
+# Use CLOUD_SAVE_DB on a persistent disk for durable backups.
+CLOUD_DB=os.environ.get('CLOUD_SAVE_DB','/tmp/football27-cloud.sqlite3')
+CLOUD_LIMIT=3_000_000
+CLOUD_ALLOWED={'','.backup','.updated'}|{'.career.'+role+suffix for role in ('M','P') for suffix in ('.laliga','.premier','.national','.mx')}
+cloud_lock=threading.Lock()
+def cloud_api(action,d):
+    token=d.get('token','')
+    if action!='cloud-create' and (not isinstance(token,str) or not re.fullmatch(r'[0-9a-f]{64}',token)):
+        raise ValueError('Invalid recovery key')
+    payload=None
+    if action in ('cloud-create','cloud-upload'):
+        data=d.get('data')
+        if not isinstance(data,dict) or not data or any((k not in CLOUD_ALLOWED and not re.fullmatch(r"\.career\.[MP]\.league[0-9]{1,2}",k)) or not isinstance(v,str) for k,v in data.items()):raise ValueError('Invalid profile backup')
+        for k,v in data.items():
+            if k=='.updated':
+                if len(v)>100:raise ValueError('Invalid update date')
+                continue
+            value=json.loads(v)
+            if not isinstance(value,dict) or not isinstance(value.get('team'),list) or len(value['team'])<11:raise ValueError('Invalid saved club')
+        payload=json.dumps(data,separators=(',',':'),ensure_ascii=False).encode()
+        if len(payload)>CLOUD_LIMIT:raise ValueError('Profile exceeds the 3 MB cloud backup limit')
+    with cloud_lock, sqlite3.connect(CLOUD_DB,timeout=3) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS backups (digest TEXT PRIMARY KEY, data BLOB NOT NULL, updated INTEGER NOT NULL)')
+        now=int(time.time())
+        db.execute('DELETE FROM backups WHERE updated<?',(now-30*86400,))
+        if action=='cloud-create':
+            count,size=db.execute('SELECT count(*),coalesce(sum(length(data)),0) FROM backups').fetchone()
+            if count>=200 or size+len(payload)>50_000_000:raise ValueError('Cloud storage is full')
+            token=secrets.token_hex(32);digest=hashlib.sha256(token.encode()).hexdigest()
+            db.execute('INSERT INTO backups VALUES (?,?,?)',(digest,payload,now));return {'ok':True,'token':token,'updated':now}
+        digest=hashlib.sha256(token.encode()).hexdigest()
+        row=db.execute('SELECT data,updated FROM backups WHERE digest=?',(digest,)).fetchone()
+        if not row:raise ValueError('Backup not found or expired')
+        if action=='cloud-restore':return {'ok':True,'data':json.loads(row[0]),'updated':row[1]}
+        if action=='cloud-upload':
+            size=db.execute('SELECT coalesce(sum(length(data)),0) FROM backups').fetchone()[0]
+            if size-len(row[0])+len(payload)>50_000_000:raise ValueError('Cloud storage is full')
+            db.execute('UPDATE backups SET data=?,updated=? WHERE digest=?',(payload,now,digest));return {'ok':True,'updated':now}
+        raise ValueError('Unknown backup action')
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(self,*args): pass
@@ -111,9 +152,13 @@ class Handler(BaseHTTPRequestHandler):
             if origin and (urlsplit(origin).netloc.lower()!=self.headers.get('Host','').lower()):
                 return self.reply(403,{'error':'Open the game on its own website'})
             n=int(self.headers.get('Content-Length','0'))
-            if n<1 or n>300000: return self.reply(413,{'error':'Invalid request size'})
+            is_cloud=self.path in ('/api/cloud-create','/api/cloud-upload','/api/cloud-restore')
+            if n<1 or n>(3_200_000 if is_cloud else 300000): return self.reply(413,{'error':'Invalid request size'})
             d=json.loads(self.rfile.read(n));action=self.path.split('?')[0].removeprefix('/api/')
             if not isinstance(d,dict):raise ValueError('Invalid request')
+            if is_cloud:
+                try:return self.reply(200,cloud_api(action,d))
+                except sqlite3.Error:return self.reply(503,{'error':'Cloud storage unavailable'})
             with lock:
                 sweep();code=str(d.get('code','')).upper()
                 if action=='matchmake':
@@ -187,7 +232,11 @@ class Handler(BaseHTTPRequestHandler):
                         else:raise ValueError('Unknown room action')
                         out={'room':public(r)}
                         if action=='poll':
-                            if role=='host':out.update(keys=r['keys'] if r.get('guest') else [],events=r['events']);r['events']=[]
+                            if role=='host':
+                                ack=d.get('ack')
+                                if type(ack) is int:r['events']=[e for e in r['events'] if e['id']>ack]
+                                out.update(keys=r['keys'] if r.get('guest') else [],events=r['events'])
+                                if type(ack) is not int:r['events']=[]
                             else:out['state']=r['state']
             self.reply(200,out)
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as e:self.reply(400,{'error':str(e) or 'Invalid request'})

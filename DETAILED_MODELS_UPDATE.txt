@@ -1,0 +1,8 @@
+FIFA 27 - Detailed Player Models
+Based on Gameplay 2.0. Existing modes, saves and server files retained.
+- Medium/close-range Balanced/Auto meshes: narrower athletic proportions, more anatomical limb and head profiles, tapered sleeves and shorts, jersey collar/cuffs/badge and seams.
+- Close-range meshes: more detailed eyes, lips, hair, hands, boot laces and studs. Detail adapts to camera zoom and performance tier.
+- Player creator uses a sharper static preview with correctly positioned ground shadow. Original customization options remain.
+- Low Memory and Performance gameplay keep original lower-detail meshes. No new external asset downloads or textures. Collision geometry and physics are unchanged; visual proportions are narrower at higher detail.
+Tests: 36 script blocks passed JavaScript syntax validation. Software 3D Chromium renders of old/new player previews and Balanced/Low Memory match frames passed without page errors. GPU and physical 2 GB device performance not verified. Original Render website not changed.
+Deploy: replace FIFA_27.html. If upgrading from before Gameplay 2.0, also update room_server.py and other deployment files as appropriate.

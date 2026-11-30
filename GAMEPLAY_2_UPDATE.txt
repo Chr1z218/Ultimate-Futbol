@@ -1,0 +1,24 @@
+FIFA 27 — GAMEPLAY 2.0
+======================
+Based on the Compact Mobile / 2GB release. Keep your existing ZIP and a save backup.
+
+DEPLOY ON YOUR EXISTING RENDER SERVICE
+Replace BOTH FIFA_27.html and room_server.py in the connected GitHub repository, at the same paths. Commit and redeploy. Existing render.yaml and start command are unchanged. Keep the same website address so existing browser storage remains available. If you only replace the HTML, cloud backup endpoints and new input acknowledgement will not be available. Offline play still uses the HTML alone.
+
+GAMEPLAY
+AI ranks passing options by lane clearance, space and progress; selects shots, crosses, through balls, passes and occasional skill moves based on pressure. Cached 5 Hz tactical plans assign distinct marking targets and select off-ball support runs. Tactical instructions, set pieces and small-sided training retain existing behavior. Receive, dribble, shooting and tackle animations use the existing procedural player renderer. No original EA animation files. Physics remains 90 Hz. Compact touch HUD and Low memory 30 FPS rendering remain. Repeated offside-line calculations are cached within each simulation tick.
+
+PLAYER CAREER
+Create a new custom career prospect aged 16–19 to enter the academy. Complete at least two graded training sessions and reach manager trust 35; this earns a senior bench call-up. Earn trust 65 for the starting XI. Existing player careers keep their progress. Strong performances can trigger club offers in the existing transfer windows; existing transfers remain within the current league. Existing contract/renewal and injury systems remain, with recovery shown on the career journey strip. New custom club performance awards are based on season thresholds, not league-wide rankings. Retire voluntarily from age 33 or automatically at age 40 at season end; view career legacy. New awards count from this version onwards.
+
+STADIUM
+Match experience > Customize pitch: Classic, Horizontal, Checkerboard or Plain; two grass colors, stand trim, optional crowd, reset. Existing stadium name, advertising color, weather and presets remain. Applied at new match start.
+
+MULTIPLAYER
+Existing Online Friendlies support private room codes, invite links, host/guest and club/Ultimate squads. New server retains input events until acknowledged, reducing lost actions on retry. Rounded pose snapshots reduce numeric transfer size. No new competitive matchmaking, dedicated authoritative server or full reconnect support; host still simulates the game. Real internet latency and full two-device matches have not been tested in this update.
+
+CLOUD SAVES
+Main menu > Cloud saves. Create a backup; securely copy the 64-character recovery key. Open the same updated hosted game on the other device, select desired profile, enter key and Restore profile. Upload current profile before switching devices. Restoring replaces that profile after confirmation and downloads a local backup first. Download/import local backups also available. Includes the selected Ultimate club and career slots, not downloaded photos, separate device settings or other profiles. Manual sync, no conflict merge. Anyone with the recovery key can read/overwrite the backup; keep it private. Server stores hashed keys but game progress is not end-to-end encrypted. 3 MB per profile, 30-day expiry from last upload, 200 backup/50 MB server limits. SQLite defaults to /tmp/football27-cloud.sqlite3, which is temporary on free Render hosting. For reliable storage configure a persistent disk and CLOUD_SAVE_DB to a writable SQLite file on it. Do not rely on temporary cloud storage as the sole copy. No personal account credentials are requested.
+
+TESTING
+36 JavaScript script blocks passed node --check, Python server syntax passed. Headless Chromium with mocked storage and external assets blocked: initial page, short manager match in Low memory, tactical plan, finite player positions, stadium setting selection, custom 18-year-old academy creation, two training rewards and bench promotion, career journey and retirement screen; zero page errors in these checks. Local HTTP API checks: cloud create, upload and restore, two room clients creating/joining/ready/start and event retry/acknowledgement. No complete season, live Render deployment, physical Chromebook RAM/FPS benchmark, real mobile touch tests for the new features or full online match performed. Existing compact mobile HUD is retained. Keep a backup before updating.

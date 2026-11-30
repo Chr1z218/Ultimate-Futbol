@@ -1,0 +1,5 @@
+Player Career challenge update
+- Career opponent difficulty defaults to World Class; selectable separately in career hub.
+- Four graded live academy sessions and 40 trust for bench, 72 for starter.
+- Role/playing-time objectives, revised ratings, weaker simulation rewards, loss of selection, slower XP, realistic transfers.
+- Existing saves retained; new rules apply on opening. No server changes.

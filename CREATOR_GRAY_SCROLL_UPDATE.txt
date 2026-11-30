@@ -1,0 +1,1 @@
+Neutral gray creator background, preview and controls; one continuous vertical scroll container with no nested form clipping. Verified Chromium wheel scrolling at 1280x720, 390x650 and 1024x500 for Information, Head, Attributes and PlayStyles; no page errors. Test used in-memory browser storage because local navigation was blocked.

@@ -1,0 +1,5 @@
+MATCH POLISH UPDATE
+- Long selection menus show a searchable two-column list on desktop and a one-column list on phones, with current selection, result counts and 48-option pages. Native dropdowns remain hidden behind the existing selectors.
+- Standard matches default to two minutes total (one minute per half). Settings > Match duration: 2, 3, 4, 6, 8, 10 or 12 minutes, stored in localStorage. Kick Off uses and updates the same setting. Online host's match duration is sent in the existing snapshot. Special drills/challenges, extra time and stoppages retain their own rules.
+- User-controlled standing tackles have 0.10 m more player reach and 0.08 m more ball reach. AI and slide tackling limits remain unchanged. Fouls and shielding remain.
+- Targeted desktop/mobile browser checks: duration default and selection, 6-minute match initialization, nationality search, selected value and controlled standing tackle. No JS errors in these tests. No live Render deployment, physical-device performance or full multiplayer/end-to-end match test.
